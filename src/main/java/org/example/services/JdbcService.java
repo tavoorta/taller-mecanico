@@ -4,6 +4,7 @@ import org.example.models.CitaJson;
 import org.example.models.ClienteJson;
 
 import javax.sql.DataSource;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -42,6 +43,48 @@ public class JdbcService {
             throw new RuntimeException(e);
         }
         return insertados;
+    }
+
+    public void registrarCita(Long idCliente, LocalDate fecha, String motivo, BigDecimal importe) {
+        if (idCliente == null || fecha == null || importe == null) {
+            throw new NullPointerException("idCliente, fecha and importe cannot be null");
+        }
+
+        String sqlCliente = "update cliente set ultima_cita=? where id=?";
+        String sqlCita = "insert into cita (fecha, motivo, importe, cliente_id) values (?,?,?,?)";
+
+        try (Connection conn = ds.getConnection()) {
+
+            conn.setAutoCommit(false);
+            try {
+                try (PreparedStatement pst = conn.prepareStatement(sqlCliente)) {
+                    pst.setDate(1, Date.valueOf(fecha));
+                    pst.setLong(2, idCliente);
+                    if (pst.executeUpdate() == 0) {
+                        conn.rollback();
+                        throw new IllegalArgumentException("cliente " + idCliente + " does not exist");
+                    }
+                }
+
+                try (PreparedStatement pst = conn.prepareStatement(sqlCita)) {
+                    pst.setDate(1, Date.valueOf(fecha));
+                    pst.setString(2, motivo);
+                    pst.setBigDecimal(3, importe);
+                    pst.setLong(4, idCliente);
+                    pst.executeUpdate();
+                }
+
+                conn.commit();
+            } catch (SQLException e) {
+
+                conn.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                conn.setAutoCommit(true);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private boolean existeCliente(Connection conn, ClienteJson cliente) throws SQLException {

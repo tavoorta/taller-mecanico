@@ -4,6 +4,7 @@ import org.example.models.ClienteJson;
 import org.example.services.FicherosService;
 import org.example.services.JdbcService;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -44,5 +45,11 @@ public class Main {
         // Segunda vez seguida: ya existen todos, inserta 0
         insertados = jdbcService.importarClientes(clientes);
         System.out.println("Clientes insertados (segunda vez): " + insertados);
+
+        // ---------- H4 registrarCita ----------
+        System.out.println("\n=== H4 registrarCita ===");
+
+        jdbcService.registrarCita(1L, LocalDate.of(2026, 12, 15), "Cambio de aceite", new BigDecimal("90.00"));
+        System.out.println("Cita registrada para el cliente 1");
     }
 }

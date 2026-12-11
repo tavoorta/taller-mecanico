@@ -2,6 +2,7 @@ package org.example;
 
 import org.example.models.ClienteJson;
 import org.example.services.FicherosService;
+import org.example.services.JdbcService;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -31,5 +32,17 @@ public class Main {
         // Caso sin citas: se genera el fichero y lo indica
         ficherosService.generarAgenda(clientes, LocalDate.of(2026, 12, 25));
         System.out.println("Agenda generada: agenda_2026-12-25.txt");
+
+        JdbcService jdbcService = new JdbcService(DataSourceFactory.getDataSource());
+
+        // ---------- H3 importarClientes ----------
+        System.out.println("\n=== H3 importarClientes ===");
+
+        int insertados = jdbcService.importarClientes(clientes);
+        System.out.println("Clientes insertados: " + insertados);
+
+        // Segunda vez seguida: ya existen todos, inserta 0
+        insertados = jdbcService.importarClientes(clientes);
+        System.out.println("Clientes insertados (segunda vez): " + insertados);
     }
 }

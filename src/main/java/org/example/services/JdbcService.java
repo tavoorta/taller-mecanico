@@ -13,6 +13,8 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 public class JdbcService {
 
@@ -85,6 +87,23 @@ public class JdbcService {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public Map<Long, BigDecimal> facturacionPorCliente() {
+        String sql = "select cliente_id, sum(importe) as total from cita " +
+                     "group by cliente_id order by cliente_id";
+
+        Map<Long, BigDecimal> facturacion = new TreeMap<>();
+        try (Connection conn = ds.getConnection();
+             PreparedStatement pst = conn.prepareStatement(sql);
+             ResultSet rs = pst.executeQuery()) {
+            while (rs.next()) {
+                facturacion.put(rs.getLong("cliente_id"), rs.getBigDecimal("total"));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return facturacion;
     }
 
     private boolean existeCliente(Connection conn, ClienteJson cliente) throws SQLException {

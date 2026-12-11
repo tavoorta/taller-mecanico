@@ -51,5 +51,11 @@ public class Main {
 
         jdbcService.registrarCita(1L, LocalDate.of(2026, 12, 15), "Cambio de aceite", new BigDecimal("90.00"));
         System.out.println("Cita registrada para el cliente 1");
+
+        // ---------- H5 facturacionPorCliente ----------
+        System.out.println("\n=== H5 facturacionPorCliente ===");
+
+        jdbcService.facturacionPorCliente().forEach((idCliente, total) ->
+                System.out.println("Cliente " + idCliente + ": " + total + " €"));
     }
 }

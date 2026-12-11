@@ -3,6 +3,7 @@ package org.example;
 import org.example.models.ClienteJson;
 import org.example.services.FicherosService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class Main {
@@ -20,5 +21,15 @@ public class Main {
                     + cliente.citas().size() + " citas");
         }
         System.out.println("Total de clientes: " + clientes.size());
+
+        // ---------- H2 generarAgenda ----------
+        System.out.println("\n=== H2 generarAgenda ===");
+
+        ficherosService.generarAgenda(clientes, LocalDate.of(2026, 2, 18));
+        System.out.println("Agenda generada: agenda_2026-02-18.txt");
+
+        // Caso sin citas: se genera el fichero y lo indica
+        ficherosService.generarAgenda(clientes, LocalDate.of(2026, 12, 25));
+        System.out.println("Agenda generada: agenda_2026-12-25.txt");
     }
 }

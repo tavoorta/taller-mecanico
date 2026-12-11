@@ -48,7 +48,6 @@ Main  →  HibernateService  →  ClienteRepository / CitaRepository  →  MySQL
   @JoinColumn(name = "cliente_id", nullable = false)
   private Cliente cliente;
   ```
-- Sobrescribir `toString()` sin el cliente completo (solo id, fecha, motivo, importe).
 
 ## Paso 1 — Repositorios (incluidos en el commit de H6)
 

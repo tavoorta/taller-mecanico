@@ -14,8 +14,18 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Servicio de ficheros: lectura de {@code clientes.json} y generación de la agenda diaria.
+ */
 public class FicherosService {
 
+    /**
+     * H1. Carga en memoria los clientes del fichero JSON.
+     *
+     * @param archivo ruta del fichero JSON
+     * @return lista de clientes con sus citas
+     * @throws RuntimeException si no se puede leer el fichero
+     */
     public List<ClienteJson> leerClientes(String archivo) {
         ObjectMapper mapper = new ObjectMapper();
         try (var reader = new FileReader(archivo)) {
@@ -25,6 +35,14 @@ public class FicherosService {
         }
     }
 
+    /**
+     * H2. Genera el fichero {@code agenda_<fecha>.txt} con las citas del día indicado,
+     * ordenadas por nombre de cliente. Si ese día no hay citas, el fichero lo indica.
+     *
+     * @param clientes clientes con sus citas
+     * @param fecha    día de la agenda
+     * @throws RuntimeException si no se puede escribir el fichero
+     */
     public void generarAgenda(List<ClienteJson> clientes, LocalDate fecha) {
         String archivo = "agenda_" + fecha + ".txt";
 

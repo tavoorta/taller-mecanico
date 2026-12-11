@@ -16,6 +16,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+/**
+ * Servicio JDBC: importación de clientes, registro de citas y facturación.
+ */
 public class JdbcService {
 
     private final DataSource ds;
@@ -24,6 +27,15 @@ public class JdbcService {
         this.ds = ds;
     }
 
+    /**
+     * H3. Importa los clientes y sus citas a la base de datos. Solo inserta los clientes que no
+     * existen (mismo nombre y misma persona de contacto).
+     *
+     * @param clientes clientes leídos del fichero JSON
+     * @return número de clientes insertados
+     * @throws NullPointerException si la lista es {@code null}
+     * @throws RuntimeException     si se produce un error de base de datos
+     */
     public int importarClientes(List<ClienteJson> clientes) {
         if (clientes == null) {
             throw new NullPointerException("clientes cannot be null");
@@ -47,6 +59,18 @@ public class JdbcService {
         return insertados;
     }
 
+    /**
+     * H4. Registra una cita para un cliente existente y actualiza su última cita en una única
+     * transacción: se hacen las dos operaciones o ninguna.
+     *
+     * @param idCliente identificador del cliente
+     * @param fecha     fecha de la cita
+     * @param motivo    motivo de la cita
+     * @param importe   importe de la cita
+     * @throws NullPointerException     si el cliente, la fecha o el importe son {@code null}
+     * @throws IllegalArgumentException si el cliente no existe
+     * @throws RuntimeException         si se produce un error de base de datos
+     */
     public void registrarCita(Long idCliente, LocalDate fecha, String motivo, BigDecimal importe) {
         if (idCliente == null || fecha == null || importe == null) {
             throw new NullPointerException("idCliente, fecha and importe cannot be null");
@@ -89,6 +113,12 @@ public class JdbcService {
         }
     }
 
+    /**
+     * H5. Calcula el importe total facturado a cada cliente.
+     *
+     * @return importe total por identificador de cliente, ordenado por identificador
+     * @throws RuntimeException si se produce un error de base de datos
+     */
     public Map<Long, BigDecimal> facturacionPorCliente() {
         String sql = "select cliente_id, sum(importe) as total from cita " +
                      "group by cliente_id order by cliente_id";

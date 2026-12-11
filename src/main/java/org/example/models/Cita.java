@@ -6,6 +6,9 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+/**
+ * Cita del taller: fecha, motivo e importe de un trabajo realizado a un cliente.
+ */
 @Data
 @Entity
 @Table(name = "cita", schema = "ad")
@@ -24,8 +27,13 @@ public class Cita {
     @Column(name = "importe", nullable = false, precision = 8, scale = 2)
     private BigDecimal importe;
 
-    @ManyToOne
+    @ManyToOne(
+            fetch = FetchType.EAGER,
+            optional = false,
+            cascade = CascadeType.PERSIST
+    )
     @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
+
 
 }

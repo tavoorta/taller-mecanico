@@ -60,3 +60,6 @@ build/
 
 ### IntelliJ (fichero personal de cada equipo) ###
 .idea/workspace.xml
+
+### Ficheros de datos de entrada (sí se suben) ###
+!/clientes.json

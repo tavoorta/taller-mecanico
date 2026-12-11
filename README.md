@@ -28,5 +28,5 @@ tiene una persona de contacto y un historial de citas con su fecha, motivo e imp
 ### Estructura
 - `models`: `Cita` y `Cliente` (relación bidireccional 1 a N)
 - `repository`: `ServiceRepository`, `ClienteRepository`, `CitaRepository`
-- `services`: `HibernateService`,`FicheroService`,`JdbcService`
+- `services`: `HibernateService`,`FicherosService`,`JdbcService`
 - `Main`: pruebas
